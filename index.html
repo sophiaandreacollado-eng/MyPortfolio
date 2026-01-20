@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<html>
+
+<body class="bg-[url('https://i.pinimg.com/1200x/d9/e2/a9/d9e2a9f4dd3d58c0d4269ed6c877b20c.jpg')]
+                    bg-cover lg:bg-center w-full lg:h-screen absolute lg:bg-no-repeat h-100px">
+    <div id="app">
+        <aside class="fixed hidden z-10 w-17 group h-screen hover:w-45 duration-500 cursor-pointer bg-slate/20 p-3 
+                      backdrop-blur lg:flex justify-center">
+            <nav class=" font-bold text-xl mt-30 group-hover:blur-none blur duration-500">
+                <h1 @click="About" class="text-zinc-700 hover:bg-slate-300 cursor-pointer rounded-md py-5 px-5">About Me
+                </h1>
+                <h1 @click="Services" class="text-zinc-700 hover:bg-slate-300 cursor-pointer rounded-md  py-5 px-5">My
+                    Services</h1>
+                <h1 @click="Skills" class="text-zinc-700 hover:bg-slate-300 cursor-pointer rounded-md  py-5 px-5">My
+                    Skills</h1>
+                <h1 @click="Projects" class="text-zinc-700 hover:bg-slate-300 cursor-pointer rounded-md  py-5 px-5">My
+                    Projects</h1>
+                <h1 @click="Contact" class="text-zinc-700 hover:bg-slate-300 cursor-pointer rounded-bl-4xl py-5 px-5">
+                    Contact Me</h1>
+
+
+            </nav>
+        </aside>
+
+        <nav class="lg:hidden block fixed backdrop-blur bg-white/20 w-full h-fit py-5">
+            <div class="flex justify-evenly">
+                <h1 @click="About" class="text-gray-500 font-bold text-sm">About Me</h1>
+                <h1 @click="Services" class="text-gray-500 font-bold text-sm">My Services</h1>
+                <h1 @click="Skills" class="text-gray-500 font-bold text-sm">My Skills</h1>
+                <h1 @click="Projects" class="text-gray-500 font-bold text-sm">My Projects</h1>
+            </div>
+        </nav>
+
+        <!-- for large screen -->
+        <div class="w-full h-screen lg:flex hidden justify-center relative items-center flex flex-col">
+            <div v-if="about">
+                <div class="gap-2 flex">
+
+                    <!-- About me -->
+                    <div>
+                        <div class="w-118 h-73 rounded-xl
+                    bg-[url('selfie.jpg')]
+                    bg-center bg-cover">
+                        </div>
+                    </div>
+                    <div class="backdrop-blur bg-white/50 w-120 h-75 rounded-tr-4xl rounded-tl-4xl pt-10">
+                        <div class="flex justify-center items-center h-full">
+                            <h1 class="text-6xl font-bold text-gray-700">SOPHIA ANDREA B. COLLADO</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="backdrop-blur bg-white/50 w-240 h-65 rounded-tl-4xl rounded-bl-4xl rounded-br-4xl">
+                    <div class="flex px-10 py-5 h-full">
+                        <h1 class="text-zinc-900 text-xl font-bold italic">FullStack Web Developer 💻<br> Customer
+                            Service
+                            Specialist ☎︎</h1>
+                        <h1 class="text-zinc-500 text-2xl font-bold ml-10"> I'm Sophia, a 29-year-old Customer Service
+                            Specialist
+                            and Full Stack Web Developer from the
+                            Philippines. I bridge the gap between technical solutions and client satisfaction, helping
+                            businesses of all sizes scale and thrive.</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY SERVICES -->
+
+            <div v-if="services" class="flex flex-col items-center">
+                <div class=" mt-15 ml-10  h-180 w-430 rounded-xl">
+                    <div class="flex justify-center">
+                        <h1 class="text-6xl  mt-10 pl-15  font-bold">MY SERVICES:</h1>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <div class="flex justify-center gap-100 mt-10  ">
+                            <div class="pr-50">
+                                <img src="laptop.png" class="rounded-xl h-35 w-50" alt="">
+                                <h1 class="text-xl font-bold ml-8">Web Design</h1>
+                                <h1 class="text-md font-semibold ml-6">"I do UI/UX design for the <br>website that helps
+                                    website <br> to get a unique look."</h1>
+                            </div>
+                            <div class="pr-25">
+                                <img src="web.png" class="rounded-xl h-35 w-50" alt="">
+                                <h1 class="text-xl font-bold ml-8">Web Developer</h1>
+                                <h1 class="text-md font-semibold ml-6">"I also develop website . <br>I create a high
+                                    performance
+                                    <br>website with blazing fast speed."
+                                </h1>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-60 mt-5">
+                            <div class="pl-20  mt-15">
+                                <img src="kamot.png" class="rounded-xl h-35 w-50" alt="">
+                                <h1 class="text-xl font-bold ml-8">App Developer</h1>
+                                <h1 class="text-md font-semibold ml-6">"I develop mobile application. <br>I create
+                                    mobile app with eye catching ui."</h1>
+
+                            </div>
+                            <div class="pl-60 mt-15">
+                                <img src="customer.png" class="rounded-xl h-35 w-50" alt="">
+                                <h1 class="text-xl font-bold ml-8">Customer Service Specialist</h1>
+                                <h1 class="text-md font-semibold ml-6">"Empowering business owners by delivering
+                                    world-class <br>customer experiences and driving long-term satisfaction."</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SKILLS -->
+
+            <div v-if="skills" class="flex flex-col items-center">
+                <div class="mb-20">
+                    <h1 class="text-6xl  mt-30 ml-20 text-center font-bold ">MY SKILLS:</h1>
+                    <div class="mt-10">
+                        <div class="flex gap-10 justify-center">
+                            <img src="canva.png" class="h-30 w-40 hover hover:scale-130 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="tailwind.png" class="h-30 w-40 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="salesforce.png"
+                                class="h-30 w-40 hover hover:scale-160 duration-600 cursor-pointer" alt="">
+                            <img src="gorgias.png" class="h-30 w-40 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="micro.png" class="h-40 w-70 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                        </div>
+                        <div class="flex gap-5">
+                            <img src="zendesk.png" class="h-30 w-55 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="netsuite.png" class="h-35 w-60 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="html.png" class="h-30 w-40 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="Ui.png" class="h-40 w-60 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="socmed.png" class="h-50 w-67 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+
+            <div v-if="project" class="mt-10">
+                <div>
+                    <p class="text-6xl font-bold pl-75 mt-30 fa-fade">MY SAMPLE PROJECTS:</p>
+                </div>
+                <div class="flex justify-center gap-15 mt-15">
+                    <img src="netflix.jpeg"
+                        class="h-80 w-95 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60" alt="">
+                    <img src="Ez.jpeg"
+                        class="h-80 w-95 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60" alt="">
+                    <img src="jabee.jpeg"
+                        class="h-80 w-95 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60" alt="">
+                </div>
+                <div class="flex justify-center gap-20 mt-10">
+                    <img src="tt.jpeg"
+                        class="h-80 w-95 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60" alt="">
+                    <img src="cars.jpeg"
+                        class="h-80 w-95 border-2 rounded-xl cursor-pointer  hover hover:scale-90 duration-60" alt="">
+                </div>
+            </div>
+
+            <!-- CONTACT ME -->
+            <div v-if="contact" class="justify-center flex">
+                <div>
+                    <div class="flex justify-center flex-col text-center">
+                        <h1 class="text-5xl font-bold pt-10 "> Ready to collaborate?</h1>
+                        <h1 class="text-3xl font-bold mt-5">Let's connect on social media:</h1>
+                    </div>
+
+                    <div class="flex justify-center gap-15 mt-10">
+                        <i
+                            class="fa-brands fa-facebook text-4xl cursor-pointer hover hover:scale-200 duration-90 fa-fade"></i>
+                        <i
+                            class="fa-brands fa-youtube text-4xl cursor-pointer hover hover:scale-200 duration-90 fa-fade"></i>
+                        <i
+                            class="fa-brands fa-twitter text-4xl cursor-pointer hover hover:scale-200 duration-90 fa-fade"></i>
+                        <i
+                            class="fa-brands fa-upwork text-4xl cursor-pointer hover hover:scale-200 duration-90 fa-fade"></i>
+                        <i
+                            class="fa-brands fa-linkedin text-4xl cursor-pointer hover hover:scale-200 duration-90 fa-fade"></i>
+                    </div>
+                    <div class="text-center">
+                        <p class="mt-2 text-2xl font-semibold">or text or email me of following:</p>
+                        <p class="text-md font-semibold"><i class="fa-solid fa-phone"></i>09451234567 <i
+                                class="fa-regular fa-envelope"></i> scollado012997@gmail.com</p>
+                    </div>
+                    <div class="mt-5 ml-65 border-4 w-45 h-10 rounded-sm text-center pb-5 pl-5">
+                        <p class="text-center cursor-pointer"><i class="fa-solid fa-download"></i> Download CV</p>
+                    </div>
+                    <div class="text-center italic text-4xl font-bold mt-15">
+                        <p>"Connecting Your Vision to Our Mission"</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- for small screen -->
+        <div class="lg:hidden block w-full h-screen flex ml-1 pt-10 pb-80">
+            <div class="flex flex-col items-center space-y-2">
+
+                <!-- ABOUT ME -->
+                <div v-if="about" class="">
+                    <div class="flex justify-center gap-1  mt-40 ">
+                        <img src="selfie.jpg"
+                            class="h-40 w-45 rounded-xl border-2 hover rounded-bl-4xl rounded-tr-4xl hover:scale-90 duration-500 cursor-pointer"
+                            alt="">
+                    </div>
+                    <h1 class="font-bold text-gray-600 text-md ml-25 mt-3">SOPHIA ANDREA B. COLLADO</h1>
+                    <h1 class="font-bold text-gray-900 text-[13px] ml-13 italic">FullStack Web Developer |
+                        Customer
+                        Service
+                        Specialist</h1>
+                    <div class="py-3 px-3">
+                        <h1 class="font-bold text-zinc-900 text-[13px] italic  text-center mt-5">
+                            I'm Sophia, a 29-year-old Customer Service Specialist and Full Stack Web Developer from the
+                            Philippines. I bridge the gap between technical solutions and client satisfaction, helping
+                            businesses of all sizes scale and thrive.</h1>
+                    </div>
+                </div>
+
+                <!-- SERVICES -->
+                <div v-if="services" class="h-screen">
+                    <div class="ml-20 flex flex-col items-center">
+                        <div>
+                            <h1 class="text-3xl  mt-10  font-bold">MY SERVICES:</h1>
+                        </div>
+                        <div>
+                            <img src="laptop.png" class="rounded-xl h-35 w-50" alt="">
+                            <h1 class="text-xl font-bold ml-11">Web Design</h1>
+                        </div>
+                        <div>
+                            <img src="web.png" class="rounded-xl h-35 w-50" alt="">
+                            <h1 class="text-xl font-bold ml-8">Web Developer</h1>
+                        </div>
+                        <div>
+                            <img src="kamot.png" class="rounded-xl h-35 w-50 mt-10" alt="">
+                            <h1 class="text-xl font-bold ml-9 mt-4">App Developer</h1>
+
+                        </div>
+                        <div class="">
+                            <img src="customer.png" class="rounded-xl h-35 w-48 mt-10 ml-14" alt="">
+                            <h1 class="text-xl font-bold pb-5 ml-8">Customer Service Specialist</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SKILLS -->
+
+                <div v-if="skills" class="">
+                    <div class="flex items-center flex-col ml-35 mt-10">
+                        <div>
+                            <h1 class="text-3xl  mt-5 pb-10 font-bold">MY SKILLS:</h1>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <img src="canva.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="tailwind.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="salesforce.png"
+                                class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer" alt="">
+                            <img src="gorgias.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="micro.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="zendesk.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="netsuite.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="html.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="Ui.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                            <img src="socmed.png" class="h-20 w-30 hover hover:scale-160 duration-600 cursor-pointer"
+                                alt="">
+                        </div>
+                    </div>
+                    <!-- MY PROJECTS -->
+
+                </div>
+                <div v-if="project" class="">
+                    <div class="flex items-center flex-col pb-10">
+                        <div>
+                            <h1 class="text-3xl  ml-12 pb-10 font-bold mt-10">MY SAMPLE PROJECTS:</h1>
+                        </div>
+                        <div class=" justify-center flex flex-col mt-5 pl-10  gap-8">
+                            <img src="netflix.jpeg"
+                                class="h-75 w-90 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60 "
+                                alt="">
+                            <img src="Ez.jpeg"
+                                class="h-75 w-90 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60"
+                                alt="">
+                            <img src="jabee.jpeg"
+                                class="h-75 w-90 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60"
+                                alt="">
+                            <img src="tt.jpeg"
+                                class="h-75 w-90 border-2 rounded-xl cursor-pointer hover hover:scale-90 duration-60"
+                                alt="">
+                            <img src="cars.jpeg"
+                                class="h-75 w-90 border-2 rounded-xl cursor-pointer  hover hover:scale-90 duration-60"
+                                alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    about: false,
+                    services: false,
+                    skills: false,
+                    project: false,
+                    contact: false,
+                }
+            },
+
+            methods: {
+                About() {
+                    this.about = true;
+                    this.services = false;
+                    this.skills = false;
+                    this.project = false;
+                    this.contact = false;
+                },
+
+                Services() {
+                    this.about = false;
+                    this.services = true;
+                    this.skills = false;
+                    this.project = false;
+                    this.contact = false;
+                },
+
+                Skills() {
+                    this.about = false;
+                    this.services = false;
+                    this.skills = true;
+                    this.project = false;
+                    this.contact = false;
+                },
+
+                Projects() {
+                    this.about = false;
+                    this.services = false;
+                    this.skills = false;
+                    this.project = true;
+                    this.contact = false;
+                },
+
+
+                Contact() {
+                    this.about = false;
+                    this.services = false;
+                    this.skills = false;
+                    this.project = false;
+                    this.contact = true;
+                },
+            }
+        }).mount('#app');
+    </script>
+</body>
+
+</html>
+
+
+
+</html>
